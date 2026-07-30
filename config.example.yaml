@@ -33,7 +33,7 @@ dispatcher:
   leaseTimeout: 5m
 
 # API authentication.
-# All /api/v1 APIs require app credentials. /health remains unauthenticated for probes.
+# All /api/v1 APIs require app credentials. /healthz remains unauthenticated for probes and /health is kept as a compatibility alias.
 # In Kubernetes this file should be mounted from a Secret and can be hot reloaded.
 auth:
   enabled: true

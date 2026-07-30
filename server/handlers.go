@@ -13,14 +13,29 @@ import (
 
 // handleHealth handles health check requests
 func (s *Server) handleHealth(c *gin.Context) {
-	// Check database connectivity
-	if err := s.db.Ping(c.Request.Context()); err != nil {
-		s.logger.WithError(err).Error("Health check failed")
-		respondError(c, http.StatusServiceUnavailable, errorCodeServiceUnavailable, "service unavailable")
-		return
+	c.Header("Cache-Control", "no-store")
+
+	healthCheck := s.healthCheck
+	if healthCheck == nil && s.db != nil {
+		healthCheck = s.db.Ping
 	}
 
-	respondOK(c, http.StatusOK, gin.H{"status": "healthy"})
+	if healthCheck != nil {
+		if err := healthCheck(c.Request.Context()); err != nil {
+			s.logger.WithError(err).Error("Health check failed")
+			c.JSON(http.StatusServiceUnavailable, gin.H{
+				"service": "sealos-notify",
+				"status":  "degraded",
+				"error":   err.Error(),
+			})
+			return
+		}
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"service": "sealos-notify",
+		"status":  "ok",
+	})
 }
 
 // handleSendNotification handles notification sending requests

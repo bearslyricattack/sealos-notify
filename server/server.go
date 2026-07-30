@@ -39,6 +39,7 @@ type Server struct {
 	deliveryTaskStore    *storage.DeliveryTaskStore
 	deliveryAttemptStore *storage.DeliveryAttemptStore
 	templateStore        *storage.TemplateStore
+	healthCheck          func(context.Context) error
 	logger               *log.Entry
 	mu                   sync.RWMutex
 	serverCtx            context.Context
@@ -133,6 +134,8 @@ func (s *Server) Init(ctx context.Context) error {
 	if err := s.authManager.Start(); err != nil {
 		return fmt.Errorf("failed to start auth manager: %w", err)
 	}
+
+	s.healthCheck = s.db.Ping
 
 	s.setupHTTPServer()
 

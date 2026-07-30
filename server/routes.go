@@ -8,6 +8,7 @@ import (
 // setupRoutes configures all HTTP routes
 func (s *Server) setupRoutes(router *gin.Engine) {
 	// Health check
+	router.GET("/healthz", s.handleHealth)
 	router.GET("/health", s.handleHealth)
 
 	// API v1

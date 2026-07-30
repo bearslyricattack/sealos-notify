@@ -120,7 +120,7 @@ curl -X POST http://localhost:8080/api/v1/notifications \
 
 ## API
 
-All `/api/v1/*` endpoints require authentication except `GET /health`. The recommended authentication method is headers:
+All `/api/v1/*` endpoints require authentication except `GET /healthz` (with `GET /health` kept as a compatibility alias). The recommended authentication method is headers:
 
 ```http
 X-App-Id: notify-console
@@ -247,9 +247,9 @@ Deletes the template identified by `name`.
 
 ### Health Check
 
-#### `GET /health`
+#### `GET /healthz`
 
-Returns `200 {"status":"healthy"}` when the database is reachable.
+Returns `200 {"service":"sealos-notify","status":"ok"}` when the database is reachable.
 
 ## Configuration
 
