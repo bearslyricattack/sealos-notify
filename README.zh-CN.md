@@ -1,6 +1,6 @@
 # sealos-notify 中文部署说明
 
-完整项目说明请参阅 [README.md](README.md)。本文同步说明 Kubernetes 部署和 Secret 管理流程。
+完整项目说明请参阅 [README.md](README.md)。API、配置和完整 Kubernetes 部署参考分别见 [API Reference](docs/api-reference.md)、[Configuration Reference](docs/configuration.md) 和 [Kubernetes Deployment](docs/deployment.md)。本文保留中文部署摘要和 Secret 管理流程。
 
 ## Kubernetes 部署
 
