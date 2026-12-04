@@ -3,7 +3,7 @@ module github.com/labring/sealos-notify
 go 1.25.0
 
 require (
-	github.com/alecthomas/kong v1.14.0
+	github.com/alecthomas/kong v1.16.0
 	github.com/caarlos0/env/v9 v9.0.0
 	github.com/fsnotify/fsnotify v1.9.0
 	github.com/gin-gonic/gin v1.11.0
